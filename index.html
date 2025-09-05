@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Expenses Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header>💰 Daily Expenses Monitor</header>
+
+  <!-- Login Screen -->
+  <div class="container" id="loginPage">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+    <p class="error" id="loginError"></p>
+  </div>
+
+  <!-- Main App -->
+  <div class="container hidden" id="appPage">
+    <h2>Welcome, <span id="currentUser"></span></h2>
+
+    <div class="budget-box">
+      <h3>Monthly Budget</h3>
+      <input type="number" id="budgetInput" placeholder="Enter Budget (₹)">
+      <button onclick="setBudget()">Set Budget</button>
+      <p id="budgetInfo"></p>
+      <div class="progress">
+        <div class="progress-bar" id="budgetProgress">0%</div>
+      </div>
+    </div>
+
+    <h2>Add Expense</h2>
+    <input type="date" id="date">
+    <input type="number" id="amount" placeholder="Amount (₹)">
+    <select id="category">
+      <option value="Food">🍲 Food</option>
+      <option value="Transport">🚗 Transport</option>
+      <option value="Utilities">💡 Utilities</option>
+      <option value="Entertainment">🎬 Entertainment</option>
+      <option value="Others">🛍️ Others</option>
+    </select>
+    <input type="text" id="note" placeholder="Note (optional)">
+    <button onclick="addExpense()">Add Expense</button>
+
+    <h2>Expense Records</h2>
+    <table id="expenseTableContainer">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Amount (₹)</th>
+          <th>Note</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="expenseTable"></tbody>
+    </table>
+    <div class="total" id="totalAmount">Total: ₹0</div>
+    <div class="actions">
+      <button style="background:red;" onclick="resetExpenses()">Reset All</button>
+      <button style="background:green;" onclick="exportExcel()">Export to Excel</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
